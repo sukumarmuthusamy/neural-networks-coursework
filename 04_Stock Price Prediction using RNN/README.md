@@ -52,9 +52,9 @@ The RNN architecture consists of a Simple RNN layer followed by a dense output l
 - **Sequence Window:** 60 days of historical prices
 
 ### Task 4: Analyze the Model Using Metrics (MAE, MSE, R²)
-- **Mean Absolute Error (MAE):** ~$3.67 USD — average absolute deviation of predictions from actual prices
+- **Mean Absolute Error (MAE):** ~$3.68 USD — average absolute deviation of predictions from actual prices
 - **Mean Squared Error (MSE):** ~24.52 — penalizes larger prediction errors more heavily
-- **R² Score:** 0.953 — model explains approximately 95.3% of variance in stock price movements
+- **R² Score:** 0.935305 on closing-price levels in the saved run
 
 These metrics indicate strong predictive performance with the model closely tracking actual price trends while maintaining low prediction errors.
 
@@ -67,22 +67,9 @@ These metrics indicate strong predictive performance with the model closely trac
 
 ## Model Analysis
 
-The recurrent neural network used in this assignment consists of a single Simple RNN layer with 64 units followed by a dense output layer. This architecture processes the historical sequence of Apple closing prices and learns temporal dependencies across time, allowing the model to generate a prediction for the next day's closing value. The input data was scaled to the range [0, 1], and the model was trained on sequential windows of 60 days, ensuring that the temporal order of the data was preserved throughout the training process.
+The notebook feeds 60 previous closes into a 64-unit recurrent layer and predicts the next close. The saved run used a chronological split and reports **$3.68 MAE**, **24.52 MSE**, and **0.935305 R²** on 267 test targets.
 
-**Performance Evaluation:**
-
-Evaluating the model on the test set, the RNN achieved a **Mean Absolute Error of approximately $3.67 USD** and a **Mean Squared Error of about 24.52**, with an **R² value of 0.953**. These results indicate that the model captured the general upward movement and fluctuations in Apple's stock price effectively, closely following the true values throughout the evaluation period. The predicted curve aligned well with the actual price trend, suggesting that the model learned meaningful temporal patterns rather than memorizing the data. However, small deviations were visible during rapid price swings, which is expected given the model complexity and the inherent volatility of stock market data.
-
-**Proposed Improvements:**
-
-To further improve this model, I would experiment with more advanced recurrent architectures such as **LSTM (Long Short-Term Memory)** or **GRU (Gated Recurrent Unit)** layers, which are better at retaining long-term dependencies and handling noisy time-series signals. Additionally, tuning the sequence window length, incorporating volume and other market indicators (such as trading volume, moving averages, or technical indicators), and applying dropout or regularization techniques could help reduce error and improve stability. Testing **attention-based time-series models** or **transformer variants** could also provide further performance gains for future extensions of this work.
-
-**Key Insights:**
-- The Simple RNN successfully captured the overall upward trend in Apple's stock price over the evaluation period
-- The model demonstrated strong generalization with R² = 0.953, indicating excellent fit
-- Temporal dependencies across 60-day windows proved effective for next-day price prediction
-- Model performance was robust during stable market conditions but showed minor deviations during high volatility periods
-- The architecture balances simplicity and effectiveness, making it a solid baseline for time-series forecasting
+The split happens after the scaler is fitted on the full price series, so future values affect preprocessing. It also doesn't compare the RNN with a previous-close forecast. Treat the numbers as coursework results, not evidence of out-of-sample forecasting skill. A stricter rerun would fit the scaler on training data only and compare both methods over the same test dates.
 
 ## How to View Results
 
@@ -107,13 +94,13 @@ Open the Jupyter Notebook file to see:
 ## Notes
 
 - **Data Source:** Historical Apple stock data downloaded using yfinance library from Yahoo Finance
-- **Date Range:** Data spans from 2015-01-02 to 2025-10-31 (approximately 10 years of historical data)
+- **Saved run date range:** 2015-01-02 to 2025-10-31. The download has no fixed end date, so a rerun can use a different range.
 - **Sequence Length:** 60-day windows chosen to capture approximately three months of trading patterns
 - **Data Preprocessing:** MinMaxScaler normalization applied to stabilize training and improve convergence
 - **Temporal Order:** Critical importance of preserving chronological order in time-series data; no shuffling applied
 - **Train-Test Split:** Chronological split to simulate real-world forecasting scenario (training on past, predicting future)
 - **Output Format:** Notebook includes all code outputs, visualizations, and analysis as required for grading
 - **Model Architecture:** Simple RNN chosen as baseline; serves as foundation for comparison with more advanced architectures (LSTM/GRU)
-- **Evaluation Strategy:** Metrics computed on hold-out test set to assess true generalization performance
+- **Evaluation:** Targets are split chronologically, but scaling uses the full series. See the caveat above.
 - **GPU Acceleration:** Training performed on Google Colab with T4 GPU for faster computation
 - This notebook was developed in Google Colab and includes all required outputs and analysis as per assignment specifications.

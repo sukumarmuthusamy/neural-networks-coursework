@@ -43,6 +43,8 @@ This assignment covers fundamental concepts in supervised learning through linea
 
 ## Model Analysis
 
+The notebook fits and evaluates the line on the same 30 rows. These numbers describe the fit to this dataset, not performance on unseen salaries.
+
 The linear regression model demonstrates a strong relationship between years of experience and salary. The manual calculation and scikit-learn results align almost exactly, validating the mathematical implementation.
 
 **Key Findings:**
