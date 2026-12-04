@@ -125,7 +125,7 @@ The Convolutional Neural Network (CNN) model implemented for this assignment con
 - **Test Accuracy:** 77.76%
 - **Test Loss:** 0.7427
 
-The close alignment between validation accuracy (79.32%) and test accuracy (77.76%) indicates that the model generalizes well without overfitting. The confusion matrix also supports this observation, showing that most predictions lie along the diagonal, with only minor misclassifications between visually similar categories such as cats and dogs or automobiles and trucks. These results demonstrate that the CNN successfully learned meaningful visual features from the dataset rather than memorizing the samples.
+The recorded CNN run reached 79.32% at its best validation epoch and 77.76% on the test set. The confusion matrix shows where it still made mistakes, including between cats and dogs or between automobiles and trucks.
 
 ### Neural Network (NN) Performance Summary
 
@@ -142,7 +142,7 @@ When compared to the Neural Network (NN) models designed in Assignment 2 and ret
 | Model Type | Architecture | Test Accuracy | Improvement |
 |------------|--------------|---------------|-------------|
 | **Best NN** (Design 1) | Single hidden layer (128 neurons) | 48.38% | Baseline |
-| **CNN** (This Assignment) | Two conv blocks + dense layers | 77.76% | **+29.38%** (absolute)<br>**+60.73%** (relative) |
+| **CNN** (This Assignment) | Two conv blocks + dense layers | 77.76% | **+29.38 percentage points** (absolute)<br>**+60.73%** (relative) |
 
 ### Key Findings
 
@@ -159,13 +159,13 @@ When compared to the Neural Network (NN) models designed in Assignment 2 and ret
 
 4. **Translation Invariance:** Through pooling layers, CNNs learn features that are invariant to small translations and distortions, making them more robust to variations in object position and scale.
 
-5. **Better Generalization:** The dropout layers (25%, 25%, 50%) and architectural design prevent overfitting, as evidenced by the small gap between validation (79.32%) and test accuracy (77.76%). In contrast, the NN models show signs of overfitting with larger gaps between training and test accuracies.
+5. **Regularization:** The CNN uses dropout and early stopping. This comparison does not isolate their individual effect from differences in architecture or training.
 
 6. **Efficient Learning:** CNNs converge faster and learn more meaningful representations with fewer training examples compared to fully connected networks.
 
 ### Interpretation
 
-The CNN model proved to be **more accurate, stable, and better suited for handling complex image data** than the fully connected NN baseline. The nearly **30% absolute improvement** in test accuracy (from 48.38% to 77.76%) and **61% relative gain** highlight the effectiveness of convolutional layers in learning spatial dependencies and feature hierarchies that a traditional dense NN cannot capture.
+The CNN model proved to be **more accurate, stable, and better suited for handling complex image data** than the fully connected NN baseline. The nearly **30-percentage-point difference** in test accuracy (from 48.38% to 77.76%) and **61% relative gain** highlight the effectiveness of convolutional layers in learning spatial dependencies and feature hierarchies that a traditional dense NN cannot capture.
 
 Overall, the CNN model proved to be more accurate, stable, and better suited for handling complex image data than the fully connected NN baseline. This validates the fundamental principle that architecture matters significantly in deep learning, especially for vision tasks where spatial structure is essential.
 

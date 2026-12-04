@@ -5,26 +5,26 @@ This assignment implements a multilayer perceptron (MLP) neural network for clas
 ## Files Included
 
 - **mnist_classification_mlp.ipynb** — Complete Jupyter Notebook with code, outputs, visualizations, and detailed analysis for all three neural network designs.
-- **Assignment2_MNIST.csv** — Dataset containing 1,000 MNIST handwritten digit images (100 samples per digit 0-9) with 784 pixel features and corresponding digit labels.
+- **Assignment2_MNIST.csv** — Dataset containing 999 MNIST handwritten digit images (99 sixes and 100 examples of each other digit) with 784 pixel features and corresponding digit labels.
 
 ## Assignment Overview
 
 This assignment covers fundamental concepts in neural network design and training through multi-class classification:
 - **Dataset:** Assignment2_MNIST.csv (Handwritten Digits 0-9)
 - **Task:** Build and compare multiple neural network architectures for digit classification
-- **Framework:** Python with Pandas, NumPy, Scikit-Learn, TensorFlow/Keras, and Matplotlib
+- **Framework:** Python with Pandas, NumPy, scikit-learn, Matplotlib, and Seaborn
 - **Focus:** Understanding how network architecture affects model performance, training efficiency, and generalization
 
 ## Tasks Implemented
 
 ### Task 1: Load Dataset and Scale the Pixels
 - Upload and import Assignment2_MNIST.csv into a pandas DataFrame
-- Display first few rows and dataset summary statistics (shape: 1,000 samples × 785 columns)
+- Display first few rows and dataset summary statistics (shape: 999 samples × 785 columns)
 - Verify data types and dataset dimensions
 - Normalize pixel values from [0, 255] to [0, 1] by dividing by 255 for optimal neural network training
 
 ### Task 2: Split Data into Training and Testing Sets
-- Partition the dataset into 80% training (800 samples) and 20% testing (200 samples)
+- Partition the dataset into roughly 80% training (799 samples) and 20% testing (200 samples)
 - Ensure stratified split to maintain class distribution across both sets
 - Prepare data in the proper format (features matrix X and labels vector y)
 
@@ -65,6 +65,8 @@ Three neural network architectures are implemented and compared:
 
 ## Model Analysis
 
+The notebook calls the 200-image split the test set. It scores that same split after each epoch and uses it to compare the three designs. The results below are comparisons on that split, not an independent final evaluation.
+
 After training and evaluating all three neural network designs, clear differences emerge in how architecture complexity affects performance on the MNIST digit classification task:
 
 **Performance Summary:**
@@ -101,13 +103,13 @@ After training and evaluating all three neural network designs, clear difference
 
 ### Interpretation:
 
-The analysis demonstrates that **more architectural complexity is not always better**, especially with smaller datasets like this 1,000-sample MNIST subset. Design 1's single hidden layer architecture strikes the optimal balance between:
+The analysis demonstrates that **more architectural complexity is not always better**, especially with smaller datasets like this 999-image MNIST subset. Of the three designs tested, Design 1 offered the best balance between:
 - **Learning Capacity:** Sufficient complexity to capture digit patterns
 - **Generalization:** Avoiding overfitting with reasonable training-test gap
 - **Efficiency:** Minimal computational overhead
 - **Maintainability:** Simpler architecture easier to debug and optimize
 
-The overfitting exhibited by Design 3 illustrates a fundamental principle in machine learning: as models become more complex, they require more data to generalize effectively. With limited training data (800 samples), the deeper network finds shortcuts to fit the training set perfectly but fails to learn generalizable features for unseen test data.
+The overfitting exhibited by Design 3 illustrates a fundamental principle in machine learning: as models become more complex, they require more data to generalize effectively. With 799 training examples, the deeper network achieved 100% training accuracy but only 83% on the comparison split.
 
 ### Practical Recommendation:
 
@@ -129,7 +131,7 @@ Open the Jupyter Notebook file to see:
 - Pandas (data manipulation)
 - NumPy (numerical computations)
 - Scikit-Learn (preprocessing and metrics)
-- TensorFlow/Keras (neural network implementation)
+- Seaborn (confusion matrix visualization)
 - Matplotlib (data visualization)
 
 ## Notes
