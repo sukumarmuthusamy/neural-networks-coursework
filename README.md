@@ -1,6 +1,6 @@
 # Neural Networks and Deep Learning Coursework
 
-Four Python notebooks from CS7357 at Kennesaw State University. I started by fitting a line by hand, then compared models on handwritten digits, color images, and a time series. Each notebook includes the code, saved outputs, and plots, so you can see the results without retraining anything.
+Four Python notebooks from CS7357 at Kennesaw State University. I started by fitting a line by hand. Then I compared networks on handwritten digits and color images, and used a recurrent network to estimate the next closing price from past prices. Each notebook includes the code, saved outputs, and plots, so you can see the results without retraining anything.
 
 ## Notebooks
 
@@ -23,7 +23,7 @@ The diagonal shows correct predictions. Look at the cat row: the CNN correctly l
 
 ![Saved MNIST error curves for three networks. The deepest model reaches zero training error but ends with the highest error on the comparison split.](docs/images/mnist-error-curves.png)
 
-The deepest network ended at zero training error but had the highest error on the comparison split. I checked that split throughout training and used it to compare the designs, so these aren't results from an untouched final test set.
+The deepest network ended at zero training error but had the highest error on the comparison split. I tracked the error on that split after each epoch and used it to compare the designs. I didn't keep a separate final test set.
 
 ## View or run
 
